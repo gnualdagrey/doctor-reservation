@@ -1,0 +1,84 @@
+.specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.specialty-card {
+    position: relative;
+    text-align: center;
+    padding: var(--spacing-xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.specialty-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    transition: transform var(--transition-base);
+}
+
+.specialty-card:hover .specialty-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.specialty-name {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--gray-900);
+}
+
+.specialty-description {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.selected-badge {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .specialties-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .specialty-card {
+        padding: var(--spacing-md);
+    }
+
+    .specialty-icon {
+        font-size: 2rem;
+    }
+
+    .specialty-name {
+        font-size: 1rem;
+    }
+
+    .specialty-description {
+        font-size: 0.75rem;
+    }
+}
